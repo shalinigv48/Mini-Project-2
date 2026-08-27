@@ -144,5 +144,5 @@ def estimate_promotion_uplift(
         "uplift_pct": uplift_percent(actual_units, baseline_units),
         "cannibalisation_flag": cannibalisation_flag,
         "cannibalisation_ratio": round(ratio, 4),
-        "net_incremental_units": net_incremental_units,
+        "net_incremental_units": round(net_incremental_units, 1),
     }

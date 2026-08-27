@@ -1,0 +1,30 @@
+CI GATE RUN — local (M11)
+Command: py scripts/run_ci.py
+Date: 2026-08-27
+Python: 3.13.15
+
+=== 1. lint (flake8) ===
+(no findings)
+
+=== 2. unit tests + coverage (promotion_uplift >= 80%) ===
+16 passed
+app/promotion_uplift.py  93%  (required 80%)
+
+=== 3. regression suite (UAT baseline) ===
+6 passed  (test_baseline_forecast.py + test_forecast_api.py)
+
+=== 4. diff gate (UAT-locked files) ===
+DIFF GATE PASSED — UAT-locked files unchanged vs baseline commit
+  baseline: 3977850313e2d543b6a1d10ea86414e04c81bb1d
+  app/baseline_forecast.py
+  app/data_ingestion.py
+  app/shared_utils.py
+
+CI GATE GREEN — lint, tests, regression, diff gate
+
+EDD commit order (M10):
+  3977850  UAT baseline (locked files introduced)
+  2363341  test: EDD suite  <-- tests first
+  ccacb53  feat: implementation
+  c58e8b4  docs: CoP / skill
+  01e5912  ci: pipeline
