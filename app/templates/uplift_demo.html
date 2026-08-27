@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Promotion Uplift Service</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; max-width: 720px; margin: 2rem auto; color: #1a1a1a; }
+    label { display: block; margin-top: 0.75rem; font-weight: 600; }
+    input { width: 100%; padding: 0.4rem; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+    pre { background: #111; color: #d6f5d6; padding: 1rem; overflow: auto; }
+    .hint { color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Promotion Uplift Service</h1>
+  <p class="hint">Synthetic Retail/CPG slice. Try SKU-MILK / CL-NORTH (incremental) or SKU-CHIPS / CL-SOUTH (cannibalisation). Window: 2026-03-02 to 2026-03-08.</p>
+  <form id="f">
+    <label>SKU <input name="sku" value="SKU-MILK"></label>
+    <label>Store cluster <input name="store_cluster" value="CL-NORTH"></label>
+    <label>Promo start <input name="promo_start" value="2026-03-02"></label>
+    <label>Promo end <input name="promo_end" value="2026-03-08"></label>
+    <button type="submit">Estimate uplift</button>
+  </form>
+  <pre id="out">Submit to call GET /promotion-uplift</pre>
+  <script>
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const qs = new URLSearchParams(data);
+      const res = await fetch("/promotion-uplift?" + qs.toString());
+      const body = await res.json();
+      document.getElementById("out").textContent = JSON.stringify(body, null, 2);
+    });
+  </script>
+</body>
+</html>
