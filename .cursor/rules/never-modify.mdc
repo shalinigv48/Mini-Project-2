@@ -1,0 +1,16 @@
+---
+description: Refuse edits to UAT-locked forecast pipeline files
+alwaysApply: true
+---
+
+# UAT-locked files
+
+Never modify these files. If a task seems to require it, stop and use a new
+module instead:
+
+- `app/baseline_forecast.py`
+- `app/data_ingestion.py`
+- `app/shared_utils.py`
+
+Call their public functions. Do not copy their internals. Do not change the
+`POST /forecast` JSON contract.

@@ -1,0 +1,34 @@
+# .cursorrules — Promotion Uplift Service (Mini-Project-2)
+
+## Project Context
+Synthetic Retail/CPG last-mile analytics service. A UAT-signed-off baseline
+forecast pipeline feeds a client dashboard. This repo adds a separate Promotion
+Uplift Service on top of that pipeline without touching locked internals.
+
+## Coding Standards
+- Python 3.11+ compatible; 4-space indent; max line length 120 (flake8).
+- Modules live under `app/`; tests under `tests/` named `test_*.py`.
+- Public functions get a docstring (Args / Returns) matching
+  `app/baseline_forecast.py`.
+- Prefer the existing dict-in / dict-out style; no new ORMs or frameworks.
+- Import and call `app.shared_utils` helpers (`safe_divide`, `date_range`,
+  `parse_iso_date`). Do not copy those functions into new files.
+- Do not reuse `round_currency` for percentages — it is a currency contract.
+- New analytics modules read forecast **output**; they must not reimplement or
+  monkey-patch `forecast_daily_demand`.
+
+## NEVER_MODIFY
+Cursor must refuse to suggest edits to these UAT-locked files:
+- app/baseline_forecast.py
+- app/data_ingestion.py
+- app/shared_utils.py
+
+The `/forecast` response contract is also frozen (keys: sku, store_cluster,
+forecast). Adding a new route in a **new** file is allowed.
+
+## Prompt Templates
+### Add analytics module on locked pipeline
+@app/baseline_forecast.py @app/data_ingestion.py @docs/CODEBASE_MAP.md
+Implement the new module named in docs/AI_SCOPE_STATEMENT.md against the
+failing tests. Do not modify any path listed under NEVER_MODIFY. Call locked
+functions; do not copy them.
