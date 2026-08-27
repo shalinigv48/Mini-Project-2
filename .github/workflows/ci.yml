@@ -1,0 +1,41 @@
+# ci — lint → unit tests → regression → diff gate (M11)
+
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: python -m flake8 app tests scripts
+
+      - name: Unit tests with coverage (promotion_uplift)
+        run: >
+          python -m pytest
+          tests/test_promotion_uplift.py
+          tests/test_promotion_uplift_api.py
+          --cov=app.promotion_uplift
+          --cov-report=term-missing
+          --cov-fail-under=80
+
+      - name: Regression suite
+        run: >
+          python -m pytest
+          tests/test_baseline_forecast.py
+          tests/test_forecast_api.py
+
+      - name: Diff gate (UAT-locked files)
+        run: python scripts/diff_gate.py
